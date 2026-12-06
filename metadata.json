@@ -1,0 +1,6 @@
+{
+  "name": "Krishna Electronics & Mobile Gallery — Gondal",
+  "description": "Trusted mobile & electronics showroom at Shop No. 19, Vikram Sinhji Complex, Bus Station Road, Gondal, Gujarat 360311. 5G smartphones, Smart TVs, appliances, accessories, easy EMI & phone exchange.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
