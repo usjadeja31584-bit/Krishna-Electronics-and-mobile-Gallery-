@@ -25,6 +25,14 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
+          if (fs.existsSync(distDir)) {
+            const mediaExts = new Set(['.mp4', '.webm', '.jpg', '.jpeg', '.png', '.webp']);
+            for (const entry of fs.readdirSync(__dirname, {withFileTypes: true})) {
+              if (entry.isFile() && mediaExts.has(path.extname(entry.name).toLowerCase())) {
+                fs.copyFileSync(path.join(__dirname, entry.name), path.join(distDir, entry.name));
+              }
+            }
+          }
         },
       },
     ],

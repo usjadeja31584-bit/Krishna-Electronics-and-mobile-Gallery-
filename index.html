@@ -9,6 +9,7 @@
   <meta property="og:description" content="Trusted mobile &amp; electronics showroom on Bus Station Road, Gondal. 4.2-star rating with 134+ customer reviews. Open all 7 days, 9 AM to 9 PM." />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#070A12" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070A12'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%232563EB' stroke-width='3'/%3E%3Ctext x='32' y='41' text-anchor='middle' fill='%23F59E0B' font-family='sans-serif' font-size='28' font-weight='800'%3EKE%3C/text%3E%3C/svg%3E" />
 
   <!-- Google Fonts: Plus Jakarta Sans, Inter & Noto Sans Gujarati -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -417,19 +418,60 @@
 
     /* Section 1: Hero & Video Showcase */
     .hero-section {
-      padding-top: 44px;
-      padding-bottom: 64px;
-      min-height: calc(100vh - var(--header-h));
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
+      padding-top: 20px;
+      padding-bottom: 56px;
     }
 
     @media (min-width: 1024px) {
       .hero-section {
-        padding-top: 56px;
+        padding-top: 32px;
         padding-bottom: 72px;
       }
+    }
+
+    .hero-storefront-card {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      max-height: 290px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 1024px) {
+      .hero-storefront-card {
+        aspect-ratio: 16 / 9;
+        max-height: 245px;
+      }
+    }
+
+    .hero-storefront-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      transform: scale(1.06);
+      filter: contrast(1.03) saturate(1.04);
+    }
+
+    .hero-storefront-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7, 10, 18, 0.04) 45%, rgba(7, 10, 18, 0.88) 100%);
+      display: flex;
+      align-items: flex-end;
+      padding: 14px 16px;
+      pointer-events: none;
+    }
+
+    .hero-storefront-caption {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: 0.01em;
     }
 
     .hero-grid {
@@ -569,6 +611,39 @@
       z-index: 2;
     }
 
+    .video-sound-prompt {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 36px;
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      background: rgba(7, 10, 18, 0.86);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--gold);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 180ms var(--ease-out-expo), background-color 180ms var(--ease-out-expo);
+    }
+
+    .video-sound-prompt:hover {
+      background: rgba(20, 28, 46, 0.96);
+      transform: translateY(-1px);
+    }
+
+    .video-sound-prompt.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
     .video-fallback-reel {
       position: absolute;
       inset: 0;
@@ -577,7 +652,7 @@
       flex-direction: column;
       justify-content: flex-end;
       padding: 20px;
-      background: linear-gradient(135deg, #0B1221 0%, #131E36 55%, #0B1426 100%);
+      background: #0B1221;
       transition: opacity 280ms var(--ease-out-expo);
     }
 
@@ -593,7 +668,7 @@
       z-index: 0;
     }
 
-    .reel-backdrop svg {
+    .reel-backdrop img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -698,11 +773,18 @@
       align-items: center;
       gap: 6px;
       white-space: nowrap;
+      transition: all 160ms var(--ease-out-expo);
     }
 
     .reel-toggle-btn:hover {
       border-color: var(--cyan);
       color: var(--text-primary);
+    }
+
+    .reel-toggle-btn.is-audio-on {
+      border-color: rgba(245, 158, 11, 0.5);
+      background: rgba(245, 158, 11, 0.12);
+      color: var(--gold);
     }
 
     .scroll-cue {
@@ -1214,6 +1296,15 @@
       transform: scale(1.03);
     }
 
+    .photo-frame img.crop-map-card {
+      object-position: center 22%;
+      transform: scale(1.06);
+    }
+
+    .photo-card:hover .photo-frame img.crop-map-card {
+      transform: scale(1.09);
+    }
+
     .photo-zoom-hint {
       position: absolute;
       right: 10px;
@@ -1720,7 +1811,18 @@
       <div class="container">
         <div class="hero-grid">
           <div>
-            <div class="hero-meta-line" data-motion="from-top" style="--stagger: 0ms;">
+            <div class="hero-storefront-card" data-motion="from-top" style="--stagger: 0ms;">
+              <img
+                src="/assets/aistudio/Screenshot_20261203_160351_Maps_8746bee3.jpg"
+                referrerpolicy="no-referrer"
+                alt="Krishna Electronics and Mobile Gallery storefront at Shop No. 19, Vikram Sinhji Complex, Bus Station Road, Gondal"
+              />
+              <div class="hero-storefront-scrim">
+                <span class="hero-storefront-caption">Krishna Electronics · Shop No. 19, Vikram Sinhji Complex, Gondal</span>
+              </div>
+            </div>
+
+            <div class="hero-meta-line" data-motion="from-top" style="--stagger: 40ms;">
               <span class="rating-highlight tabular-nums">4.2 ★ Google Rating</span>
               <span aria-hidden="true">·</span>
               <span class="tabular-nums">134+ Reviews in Gondal</span>
@@ -1786,10 +1888,9 @@
             </div>
           </div>
 
-          <!-- Showroom Video Showcase -->
+          <!-- Showroom TV Commercial Video Showcase -->
           <div class="video-card" data-motion="from-top" style="--stagger: 120ms;">
             <div class="video-stage">
-              <!-- Replace showroom-video.mp4 with your official Krishna Electronics showroom tour video file -->
               <video
                 id="showroomVideo"
                 controls
@@ -1797,34 +1898,39 @@
                 muted
                 loop
                 playsinline
-                preload="metadata"
-                poster="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23070A12'/%3E%3Cstop offset='55%25' stop-color='%23141C2E'/%3E%3Cstop offset='100%25' stop-color='%230E1422'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1280' height='720' fill='url(%23g)'/%3E%3Ccircle cx='980' cy='140' r='220' fill='%232563EB' fill-opacity='0.14'/%3E%3Ccircle cx='280' cy='580' r='190' fill='%2306B6D4' fill-opacity='0.10'/%3E%3Ctext x='80' y='340' fill='%23F8FAFC' font-family='sans-serif' font-size='44' font-weight='700'%3EKrishna Electronics %26 Mobile Gallery%3C/text%3E%3Ctext x='80' y='400' fill='%23F59E0B' font-family='sans-serif' font-size='26'%3EVikram Sinhji Complex, Bus Station Road, Gondal%3C/text%3E%3C/svg%3E"
+                preload="auto"
+                poster="/assets/aistudio/Screenshot_20261203_160351_Maps_8746bee3.jpg"
               >
-                <source src="showroom-video.mp4" type="video/mp4" />
+                <source src="/showroom-video.mp4" type="video/mp4" />
               </video>
 
-              <!-- Smooth visual motion fallback / interactive showroom scene switcher -->
-              <div class="video-fallback-reel" id="videoFallbackReel" aria-live="polite">
+              <button type="button" class="video-sound-prompt" id="videoSoundPrompt" aria-label="Play showroom TV commercial with AI voiceover">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                <span>Play Ad with AI Voice</span>
+              </button>
+
+              <!-- Photographic fallback only if video cannot play -->
+              <div class="video-fallback-reel is-hidden" id="videoFallbackReel" aria-live="polite">
                 <div class="reel-backdrop" id="reelBackdrop"></div>
                 <div class="reel-scrim"></div>
                 <div class="reel-content">
-                  <span class="reel-kicker" id="reelKicker">Showroom Tour · Bus Station Road, Gondal</span>
-                  <h2 class="reel-title" id="reelTitle">Shop No. 19, Vikram Sinhji Complex</h2>
-                  <p class="reel-desc" id="reelDesc">Step inside for live 5G smartphone demos, Smart LED TVs, home appliances, and instant EMI consultation.</p>
+                  <span class="reel-kicker" id="reelKicker">Showroom Commercial · Bus Station Road, Gondal</span>
+                  <h2 class="reel-title" id="reelTitle">Krishna Electronics &amp; Mobile Gallery</h2>
+                  <p class="reel-desc" id="reelDesc">5G smartphones, 4K Smart LED TVs, home appliances, and accessories with easy EMI.</p>
                 </div>
               </div>
             </div>
 
             <div class="video-controls-bar">
-              <div class="scene-tabs" role="tablist" aria-label="Showroom video scenes">
-                <button type="button" class="scene-tab is-active" data-scene="0" role="tab" aria-selected="true">01 Showroom</button>
-                <button type="button" class="scene-tab" data-scene="1" role="tab" aria-selected="false">02 5G Phones</button>
-                <button type="button" class="scene-tab" data-scene="2" role="tab" aria-selected="false">03 TVs &amp; Cooling</button>
-                <button type="button" class="scene-tab" data-scene="3" role="tab" aria-selected="false">04 Accessories</button>
+              <div class="scene-tabs" role="tablist" aria-label="Commercial video chapters">
+                <button type="button" class="scene-tab is-active" data-scene="0" data-time="0" role="tab" aria-selected="true">01 Showroom</button>
+                <button type="button" class="scene-tab" data-scene="1" data-time="5" role="tab" aria-selected="false">02 5G Phones</button>
+                <button type="button" class="scene-tab" data-scene="2" data-time="10" role="tab" aria-selected="false">03 4K TVs</button>
+                <button type="button" class="scene-tab" data-scene="3" data-time="15" role="tab" aria-selected="false">04 Appliances</button>
               </div>
-              <button type="button" class="reel-toggle-btn" id="reelPlayPauseBtn" aria-label="Pause or play showroom showcase">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
-                <span id="reelToggleLabel">Pause Reel</span>
+              <button type="button" class="reel-toggle-btn" id="videoMuteBtn" aria-label="Toggle AI voiceover sound">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+                <span id="videoMuteLabel">Unmute Voice</span>
               </button>
             </div>
           </div>
@@ -2146,7 +2252,8 @@
             <div class="photo-frame">
               <!-- Paste official Google Maps photo URL or local image file path here -->
               <img
-                src=""
+                src="/assets/aistudio/Screenshot_20261203_160351_Maps_8746bee3.jpg"
+                class="crop-map-card"
                 data-fallback-idx="0"
                 referrerpolicy="no-referrer"
                 alt="Krishna Electronics and Mobile Gallery storefront at Shop No. 19, Vikram Sinhji Complex, Gondal"
@@ -2732,7 +2839,7 @@
       }
 
       /* -----------------------------------------------------------
-         2. Showroom Video Showcase & Smooth Motion Fallback Reel
+         2. Showroom TV Commercial Video & AI Voiceover Controls
          ----------------------------------------------------------- */
       var showroomVideo = document.getElementById('showroomVideo');
       var fallbackReel = document.getElementById('videoFallbackReel');
@@ -2741,111 +2848,129 @@
       var reelTitle = document.getElementById('reelTitle');
       var reelDesc = document.getElementById('reelDesc');
       var sceneTabs = document.querySelectorAll('.scene-tab[data-scene]');
-      var reelToggleBtn = document.getElementById('reelPlayPauseBtn');
-      var reelToggleLabel = document.getElementById('reelToggleLabel');
+      var videoSoundPrompt = document.getElementById('videoSoundPrompt');
+      var videoMuteBtn = document.getElementById('videoMuteBtn');
+      var videoMuteLabel = document.getElementById('videoMuteLabel');
 
-      var scenes = [
+      var fallbackScenes = [
         {
           kicker: 'Showroom Tour · Bus Station Road, Gondal',
-          title: 'Shop No. 19, Vikram Sinhji Complex',
-          desc: 'Step inside for live 5G smartphone demos, Smart LED TVs, home appliances, and instant EMI consultation.',
-          svg: '<svg class="ken-burns-active" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="s0" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0A1120"/><stop offset="100%" stop-color="#15223D"/></linearGradient></defs><rect width="800" height="450" fill="url(#s0)"/><circle cx="640" cy="95" r="160" fill="#2563EB" fill-opacity="0.22"/><circle cx="150" cy="360" r="140" fill="#06B6D4" fill-opacity="0.14"/><rect x="70" y="75" width="660" height="250" rx="14" fill="#0E172B" stroke="#3B82F6" stroke-opacity="0.35" stroke-width="2"/><rect x="115" y="105" width="570" height="44" rx="6" fill="#1E3A8A" fill-opacity="0.55"/><text x="400" y="133" text-anchor="middle" fill="#F59E0B" font-family="sans-serif" font-size="18" font-weight="700">KRISHNA ELECTRONICS &amp; MOBILE GALLERY</text><rect x="130" y="175" width="120" height="120" rx="8" fill="#141C2E" stroke="#334155"/><rect x="275" y="175" width="120" height="120" rx="8" fill="#141C2E" stroke="#334155"/><rect x="420" y="175" width="120" height="120" rx="8" fill="#141C2E" stroke="#334155"/><rect x="565" y="175" width="105" height="120" rx="8" fill="#141C2E" stroke="#06B6D4" stroke-opacity="0.45"/></svg>'
+          title: 'Krishna Electronics & Mobile Gallery',
+          desc: 'Shop No. 19, Vikram Sinhji Complex — trusted electronics, smartphones & easy EMI.',
+          img: '/assets/aistudio/Screenshot_20261203_160351_Maps_8746bee3.jpg'
         },
         {
-          kicker: '5G Smartphone Counter · Genuine GST Billing',
+          kicker: 'Latest 5G Launches · Genuine GST Billing',
           title: 'Apple iPhone, Samsung, Vivo, Oppo, OnePlus & Realme',
-          desc: 'Compare cameras, 5G speed, and storage options side by side with zero-cost EMI and exchange offers.',
-          svg: '<svg class="ken-burns-active" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="s1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#091224"/><stop offset="100%" stop-color="#132645"/></linearGradient></defs><rect width="800" height="450" fill="url(#s1)"/><circle cx="400" cy="180" r="180" fill="#06B6D4" fill-opacity="0.16"/><rect x="160" y="75" width="125" height="235" rx="22" fill="#0F172A" stroke="#38BDF8" stroke-width="2.5"/><rect x="337" y="55" width="136" height="255" rx="24" fill="#111C33" stroke="#F59E0B" stroke-width="2.5"/><rect x="525" y="75" width="125" height="235" rx="22" fill="#0F172A" stroke="#3B82F6" stroke-width="2.5"/><circle cx="385" cy="92" r="10" fill="#1E293B"/><circle cx="412" cy="92" r="10" fill="#1E293B"/><rect x="180" y="110" width="85" height="145" rx="8" fill="#1E293B"/><rect x="358" y="120" width="94" height="145" rx="8" fill="#1E293B"/><rect x="545" y="110" width="85" height="145" rx="8" fill="#1E293B"/></svg>'
+          desc: 'Compare cameras, 5G speed & zero-down EMI options right in Gondal.',
+          img: '/src/assets/images/ad_scene_smartphones_1796980340820.jpg'
         },
         {
-          kicker: 'Home Entertainment & Cooling · Family Appliances',
-          title: 'Smart LED TVs, Refrigerators, Washers & ACs',
-          desc: 'Bright 4K Smart TV panels and energy-saving home appliances delivered reliably across Gondal.',
-          svg: '<svg class="ken-burns-active" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="s2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#080E1B"/><stop offset="100%" stop-color="#172038"/></linearGradient></defs><rect width="800" height="450" fill="url(#s2)"/><circle cx="240" cy="140" r="170" fill="#2563EB" fill-opacity="0.18"/><rect x="120" y="70" width="380" height="215" rx="10" fill="#0B1324" stroke="#38BDF8" stroke-width="3"/><rect x="134" y="84" width="352" height="187" rx="4" fill="#13223F"/><rect x="275" y="285" width="70" height="12" fill="#475569"/><rect x="540" y="70" width="135" height="240" rx="10" fill="#141E33" stroke="#64748B" stroke-width="2"/><line x1="540" y1="165" x2="675" y2="165" stroke="#475569" stroke-width="2"/><rect x="652" y="110" width="6" height="36" rx="3" fill="#F59E0B"/><rect x="652" y="185" width="6" height="44" rx="3" fill="#F59E0B"/></svg>'
+          kicker: 'Home Entertainment · Official Brand Warranty',
+          title: '4K Ultra HD Smart LED TVs',
+          desc: 'Vivid 4K cinema panels & top smart TV models at great showroom deals.',
+          img: '/src/assets/images/ad_scene_smart_tv_1796980339079.jpg'
         },
         {
-          kicker: 'Everyday Essentials · Audio, Charging & Protection',
-          title: 'Chargers, Wireless Earbuds, Neckbands & Smartwatches',
-          desc: 'Original fast adapters, braided cables, power banks, covers, and tempered glass fitted on the spot.',
-          svg: '<svg class="ken-burns-active" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="s3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0B101E"/><stop offset="100%" stop-color="#19233B"/></linearGradient></defs><rect width="800" height="450" fill="url(#s3)"/><circle cx="570" cy="190" r="150" fill="#F59E0B" fill-opacity="0.12"/><rect x="130" y="110" width="140" height="175" rx="28" fill="#111A2E" stroke="#06B6D4" stroke-width="2.5"/><rect x="152" y="135" width="96" height="125" rx="16" fill="#1D2B4A"/><rect x="335" y="95" width="130" height="205" rx="18" fill="#111A2E" stroke="#3B82F6" stroke-width="2.5"/><circle cx="400" cy="180" r="34" fill="#1E293B" stroke="#F59E0B" stroke-width="2"/><rect x="520" y="120" width="150" height="150" rx="30" fill="#111A2E" stroke="#64748B" stroke-width="2"/><circle cx="565" cy="195" r="22" fill="#1E293B"/><circle cx="625" cy="195" r="22" fill="#1E293B"/></svg>'
+          kicker: 'Appliances & Accessories · Open All 7 Days',
+          title: 'Refrigerators, Washing Machines, ACs & Audio',
+          desc: 'Complete home appliances & original fast chargers, earbuds, and smartwatches.',
+          img: '/src/assets/images/ad_scene_appliances_1796980338098.jpg'
         }
       ];
 
-      var currentScene = 0;
-      var reelPlaying = true;
-      var reelTimer = null;
-      var realVideoReady = false;
+      function syncAudioButtons() {
+        if (!showroomVideo) return;
+        var isMuted = showroomVideo.muted;
+        if (videoSoundPrompt) {
+          videoSoundPrompt.classList.toggle('is-hidden', !isMuted);
+        }
+        if (videoMuteBtn && videoMuteLabel) {
+          videoMuteBtn.classList.toggle('is-audio-on', !isMuted);
+          videoMuteLabel.textContent = isMuted ? 'Unmute Voice' : 'AI Voice On';
+        }
+      }
 
-      function renderScene(idx) {
-        currentScene = idx;
-        var s = scenes[idx];
-        reelBackdrop.innerHTML = s.svg;
-        reelKicker.textContent = s.kicker;
-        reelTitle.textContent = s.title;
-        reelDesc.textContent = s.desc;
+      function setActiveSceneTab(idx) {
         sceneTabs.forEach(function (tab, i) {
           var active = i === idx;
           tab.classList.toggle('is-active', active);
           tab.setAttribute('aria-selected', active ? 'true' : 'false');
         });
-        if (!realVideoReady) {
-          fallbackReel.classList.remove('is-hidden');
-        }
       }
 
-      function startReelCycle() {
-        clearInterval(reelTimer);
-        if (!reelPlaying) return;
-        reelTimer = setInterval(function () {
-          if (!realVideoReady) {
-            renderScene((currentScene + 1) % scenes.length);
+      function playCommercialWithSound(seekTime) {
+        if (!showroomVideo) return;
+        if (typeof seekTime === 'number') {
+          showroomVideo.currentTime = seekTime;
+        }
+        showroomVideo.muted = false;
+        showroomVideo.volume = 1.0;
+        var playPromise = showroomVideo.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(function () {});
+        }
+        syncAudioButtons();
+      }
+
+      if (videoSoundPrompt) {
+        videoSoundPrompt.addEventListener('click', function () {
+          playCommercialWithSound(0);
+        });
+      }
+
+      if (videoMuteBtn) {
+        videoMuteBtn.addEventListener('click', function () {
+          if (!showroomVideo) return;
+          if (showroomVideo.muted) {
+            playCommercialWithSound();
+          } else {
+            showroomVideo.muted = true;
+            syncAudioButtons();
           }
-        }, 4500);
+        });
       }
 
       sceneTabs.forEach(function (tab) {
         tab.addEventListener('click', function () {
           var idx = parseInt(tab.getAttribute('data-scene'), 10);
-          realVideoReady = false;
-          fallbackReel.classList.remove('is-hidden');
-          renderScene(idx);
-          startReelCycle();
-        });
-      });
-
-      reelToggleBtn.addEventListener('click', function () {
-        if (realVideoReady && showroomVideo) {
-          if (showroomVideo.paused) {
-            showroomVideo.play();
-            reelToggleLabel.textContent = 'Pause Video';
-          } else {
-            showroomVideo.pause();
-            reelToggleLabel.textContent = 'Play Video';
+          var t = parseFloat(tab.getAttribute('data-time')) || 0;
+          setActiveSceneTab(idx);
+          if (showroomVideo && !fallbackReel.classList.contains('is-hidden')) {
+            var s = fallbackScenes[idx] || fallbackScenes[0];
+            reelBackdrop.innerHTML = '<img class="ken-burns-active" src="' + s.img + '" alt="' + s.title + '" />';
+            reelKicker.textContent = s.kicker;
+            reelTitle.textContent = s.title;
+            reelDesc.textContent = s.desc;
+            return;
           }
-          return;
-        }
-        reelPlaying = !reelPlaying;
-        var svgEl = reelBackdrop.querySelector('svg');
-        if (svgEl) {
-          svgEl.style.animationPlayState = reelPlaying ? 'running' : 'paused';
-        }
-        reelToggleLabel.textContent = reelPlaying ? 'Pause Reel' : 'Play Reel';
-        if (reelPlaying) startReelCycle();
-        else clearInterval(reelTimer);
+          playCommercialWithSound(t);
+        });
       });
 
       if (showroomVideo) {
-        showroomVideo.addEventListener('loadeddata', function () {
-          if (showroomVideo.readyState >= 2) {
-            realVideoReady = true;
-            fallbackReel.classList.add('is-hidden');
-            reelToggleLabel.textContent = showroomVideo.paused ? 'Play Video' : 'Pause Video';
-          }
+        showroomVideo.addEventListener('timeupdate', function () {
+          var t = showroomVideo.currentTime;
+          var idx = 0;
+          if (t >= 14.7) idx = 3;
+          else if (t >= 9.8) idx = 2;
+          else if (t >= 4.9) idx = 1;
+          setActiveSceneTab(idx);
         });
-      }
 
-      renderScene(0);
-      startReelCycle();
+        showroomVideo.addEventListener('volumechange', syncAudioButtons);
+
+        showroomVideo.addEventListener('error', function () {
+          fallbackReel.classList.remove('is-hidden');
+          var s = fallbackScenes[0];
+          reelBackdrop.innerHTML = '<img class="ken-burns-active" src="' + s.img + '" alt="' + s.title + '" />';
+          reelKicker.textContent = s.kicker;
+          reelTitle.textContent = s.title;
+          reelDesc.textContent = s.desc;
+        });
+
+        syncAudioButtons();
+      }
 
       /* -----------------------------------------------------------
          3. Interactive Monthly EMI Calculator
